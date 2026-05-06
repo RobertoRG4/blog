@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ciudadanía, Ética y Valores en el Siglo XXI – Blog Académico M3</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--azul:#1a3a5c;--azul2:#2e6da4;--azul3:#d6e4f0;--verde:#1a6b3a;--dorado:#c8960c;--gris:#f7f8fa;--blanco:#fff;--texto:#1a1a2e;--muted:#5a6072}
+body{font-family:'DM Sans',sans-serif;color:var(--texto);background:var(--gris);font-size:15px;line-height:1.7}
+nav{background:var(--azul);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+nav .logo{color:#fff;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;padding:.8rem 0}
+nav .links{display:flex;gap:0;flex-wrap:wrap}
+nav .links a{color:rgba(255,255,255,.8);text-decoration:none;font-size:12px;font-weight:500;padding:.8rem .75rem;border-bottom:2px solid transparent;transition:all .2s;cursor:pointer;text-transform:uppercase;letter-spacing:.05em}
+nav .links a:hover,nav .links a.active{color:#fff;border-bottom-color:var(--dorado)}
+.hero{background:linear-gradient(135deg,var(--azul) 0%,#0d2540 60%,#1a3a2a 100%);color:#fff;padding:4rem 2rem 3.5rem;text-align:center;position:relative;overflow:hidden}
+.hero-badge{display:inline-block;background:rgba(200,150,12,.2);border:1px solid var(--dorado);color:var(--dorado);font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:.35rem 1rem;border-radius:99px;margin-bottom:1.5rem}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:900;line-height:1.15;margin-bottom:1rem;max-width:700px;margin-inline:auto}
+.hero p{color:rgba(255,255,255,.75);font-size:1rem;max-width:540px;margin-inline:auto;margin-bottom:2rem}
+.hero-stats{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
+.hero-stat .num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--dorado)}
+.hero-stat .lab{font-size:11px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.06em}
+.section{max-width:860px;margin:0 auto;padding:3rem 1.5rem}
+.section-title{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:700;color:var(--azul);border-left:4px solid var(--dorado);padding-left:1rem;margin-bottom:.5rem}
+.section-sub{color:var(--muted);font-size:.9rem;margin-bottom:2rem;padding-left:1.25rem}
+.subtema-card{background:var(--blanco);border-radius:14px;border:1px solid #e0e6ef;margin-bottom:1.5rem;overflow:hidden;transition:box-shadow .2s}
+.subtema-card:hover{box-shadow:0 6px 24px rgba(26,58,92,.1)}
+.subtema-header{display:flex;align-items:center;gap:1rem;padding:1.25rem 1.5rem;cursor:pointer;user-select:none}
+.subtema-num{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;flex-shrink:0}
+.subtema-title-wrap .stema{font-weight:500;font-size:1rem;color:var(--azul)}
+.subtema-title-wrap .snum{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.subtema-arrow{margin-left:auto;color:var(--muted);font-size:1.2rem;transition:transform .3s}
+.subtema-card.open .subtema-arrow{transform:rotate(180deg)}
+.subtema-body{display:none;padding:0 1.5rem 1.5rem}
+.subtema-card.open .subtema-body{display:block}
+.subtema-body p{color:#2c3344;margin-bottom:1rem;font-size:.95rem}
+.quote-box{background:var(--azul3);border-left:4px solid var(--azul2);padding:1rem 1.25rem;border-radius:0 8px 8px 0;margin:1rem 0;font-style:italic;color:var(--azul);font-size:.9rem}
+.rec-title{font-weight:500;font-size:.85rem;color:var(--azul);text-transform:uppercase;letter-spacing:.06em;margin:1.25rem 0 .6rem}
+.rec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.75rem}
+.rec-item{border:1px solid #dde4f0;border-radius:10px;padding:.9rem 1rem;display:flex;gap:.75rem;align-items:flex-start}
+.rec-icon{font-size:1.3rem;flex-shrink:0;margin-top:.1rem}
+.rec-item strong{display:block;font-size:.85rem;color:var(--azul);font-weight:500}
+.rec-item span{font-size:.78rem;color:var(--muted)}
+.rec-item a{font-size:.75rem;color:var(--azul2)}
+.ejemplo-box{background:#f0f7ec;border:1px solid #b5d68b;border-radius:10px;padding:1rem 1.25rem;margin-top:1rem}
+.ejemplo-box .elabel{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--verde);margin-bottom:.4rem}
+.ejemplo-box p{color:#1c3320;font-size:.9rem;margin:0}
+.tabs{display:flex;gap:0;border-bottom:2px solid #dde4f0;margin-bottom:1.5rem}
+.tab-btn{font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:500;color:var(--muted);background:none;border:none;padding:.7rem 1.25rem;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s}
+.tab-btn.active{color:var(--azul);border-bottom-color:var(--dorado)}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.conclusion-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.conc-card{background:var(--blanco);border:1px solid #dde4f0;border-radius:12px;padding:1.25rem}
+.conc-card .ci{font-size:1.6rem;margin-bottom:.6rem}
+.conc-card h4{font-size:.9rem;font-weight:500;color:var(--azul);margin-bottom:.4rem}
+.conc-card p{font-size:.85rem;color:var(--muted)}
+.reflexion-text{background:var(--blanco);border:1px solid #dde4f0;border-radius:12px;padding:1.5rem}
+.reflexion-text p{color:#2c3344;margin-bottom:.9rem;font-size:.95rem}
+.ref-highlight{background:linear-gradient(135deg,var(--azul3),#edf7f1);border-radius:10px;padding:1rem 1.25rem;margin-top:1rem;font-style:italic;color:var(--azul);font-size:.95rem;border-left:4px solid var(--dorado)}
+.just-item{display:flex;gap:1rem;margin-bottom:1.25rem;align-items:flex-start}
+.just-num{width:36px;height:36px;border-radius:50%;background:var(--azul);color:#fff;font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.1rem}
+.just-content h4{font-weight:500;color:var(--azul);margin-bottom:.3rem;font-size:.95rem}
+.just-content p{font-size:.9rem;color:#2c3344}
+.refs{background:var(--blanco);border:1px solid #dde4f0;border-radius:12px;padding:1.5rem}
+.ref-item{font-size:.82rem;color:var(--muted);padding:.4rem 0;border-bottom:1px solid #f0f2f7;padding-left:1.5rem;text-indent:-1.5rem}
+.ref-item:last-child{border-bottom:none}
+footer{background:var(--azul);color:rgba(255,255,255,.7);text-align:center;padding:2rem;font-size:.82rem}
+footer strong{color:#fff}
+.progress-bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--dorado),#f0c040);z-index:200;transition:width .1s}
+.s1 .subtema-num{background:#e8f0fb;color:var(--azul2)}
+.s2 .subtema-num{background:#edf7f1;color:var(--verde)}
+.s3 .subtema-num{background:#fdf3e3;color:#9a6500}
+.s4 .subtema-num{background:#fce8f3;color:#8b1a5a}
+.s5 .subtema-num{background:#e8f5e9;color:#2e7d32}
+.alt-bg{background:var(--blanco)}
+.alt-bg .section{padding:3rem 1.5rem}
+</style>
+</head>
+<body>
+<div class="progress-bar" id="prog"></div>
+<nav>
+  <div class="logo">Ética &amp; Valores · M3</div>
+  <div class="links">
+    <a href="#inicio" class="active">Inicio</a>
+    <a href="#subtemas">Subtemas</a>
+    <a href="#just">Justificación</a>
+    <a href="#conc">Conclusiones</a>
+    <a href="#refs">Fuentes</a>
+  </div>
+</nav>
+<div class="hero" id="inicio">
+  <div class="hero-badge">Blog Académico · Evidencia 3 · Parte 2</div>
+  <h1>Ciudadanía, Ética y Valores en el Siglo XXI</h1>
+  <p>Un recorrido por los cinco subtemas esenciales del Módulo 3 de Formación Ciudadana y Ética</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">5</div><div class="lab">Subtemas esenciales</div></div>
+    <div class="hero-stat"><div class="num">15</div><div class="lab">Recursos complementarios</div></div>
+    <div class="hero-stat"><div class="num">3+</div><div class="lab">Fuentes académicas</div></div>
+  </div>
+</div>
+<div class="section" id="subtemas">
+  <div class="section-title">Subtemas Esenciales</div>
+  <div class="section-sub">Haz clic en cada subtema para explorar contenido, recursos y ejemplos de aplicación.</div>
+  <div class="subtema-card s1" id="card1">
+    <div class="subtema-header" onclick="toggle(1)">
+      <div class="subtema-num">1</div>
+      <div class="subtema-title-wrap"><div class="snum">Subtema 1</div><div class="stema">Derechos Humanos y Dignidad de la Persona</div></div>
+      <span class="subtema-arrow">▾</span>
+    </div>
+    <div class="subtema-body">
+      <p>Los <strong>derechos humanos</strong> son el conjunto de facultades y libertades inherentes a toda persona, independientemente de su origen, género o condición social. Su fundamento es la <strong>dignidad humana</strong>: el valor intrínseco que todo individuo posee por el solo hecho de existir.</p>
+      <p>La <em>Declaración Universal de los Derechos Humanos</em> (ONU, 1948) establece tres generaciones de derechos: (1) civiles y políticos, (2) económicos, sociales y culturales, y (3) de solidaridad (paz, medio ambiente). En México, el artículo 1.° constitucional los reconoce con el principio <em>pro persona</em>.</p>
+      <div class="quote-box">"Los derechos humanos resaltan lo mejor para los hombres tomando como referencia la ética; tienen la función de establecer los criterios que permitan alcanzar la dignidad de las personas y con ello la felicidad."<br><em>— Revista Misión Jurídica, 2023</em></div>
+      <p>Según Yurén (2005), es fundamental que los estudiantes comprendan que los derechos humanos y la democracia son el marco de referencia para tomar decisiones autónomas que enriquezcan la convivencia (Eduteka, 2023).</p>
+      <div class="rec-title">Recursos complementarios</div>
+      <div class="rec-grid">
+        <div class="rec-item"><div class="rec-icon">🎬</div><div><strong>Video</strong><span>¿Qué son los Derechos Humanos? – CNDH animación</span><br><a href="https://www.youtube.com" target="_blank">youtube.com (buscar: CNDH derechos humanos)</a></div></div>
+        <div class="rec-item"><div class="rec-icon">🌐</div><div><strong>Sitio web</strong><span>CNDH – materiales didácticos y reportes</span><br><a href="https://www.cndh.org.mx" target="_blank">cndh.org.mx</a></div></div>
+        <div class="rec-item"><div class="rec-icon">🎲</div><div><strong>Actividad lúdica</strong><span>Kahoot! – Quiz "Derechos Humanos en México"</span><br><a href="https://create.kahoot.it" target="_blank">create.kahoot.it</a></div></div>
+      </div>
+      <div class="ejemplo-box">
+        <div class="elabel">Ejemplo de aplicación</div>
+        <p>Un joven de Oaxaca no puede acceder a la preparatoria por falta de transporte. Se identifica el derecho vulnerado (art. 26 DUDH), se investigan instituciones responsables (SEP, CNDH) y se proponen estrategias: queja formal, becas, gestión comunitaria.</p>
+      </div>
+    </div>
+  </div>
+  <div class="subtema-card s2" id="card2">
+    <div class="subtema-header" onclick="toggle(2)">
+      <div class="subtema-num">2</div>
+      <div class="subtema-title-wrap"><div class="snum">Subtema 2</div><div class="stema">Democracia y Participación Ciudadana</div></div>
+      <span class="subtema-arrow">▾</span>
+    </div>
+    <div class="subtema-body">
+      <p>La <strong>democracia</strong> contemporánea implica tres referentes: <em>isonomía</em> (igualdad ante la ley), <em>isocratía</em> (igual participación en el poder) e <em>isegoría</em> (igualdad en los asuntos públicos), según Yurén (2006).</p>
+      <p>La <strong>participación ciudadana</strong> es el ejercicio activo de los derechos políticos: votar, ser votado, afiliarse a partidos, manifestarse y expresar libremente la opinión. Aristóteles señalaba que la ciudadanía plena exige participación directa en los asuntos comunes.</p>
+      <div class="quote-box">"La convivencia democrática se refiere al conjunto de interacciones sociales que se desarrollan en un marco de respeto, tolerancia, igualdad y justicia."<br><em>— Nueva Escuela Mexicana, 2023</em></div>
+      <p>Conde (2008, INE) argumenta que México necesita una ciudadanía que sepa exigir sus derechos, deliberar y construir acuerdos colectivos para avanzar hacia una democracia sustantiva.</p>
+      <div class="rec-title">Recursos complementarios</div>
+      <div class="rec-grid">
+        <div class="rec-item"><div class="rec-icon">🎬</div><div><strong>Video</strong><span>La importancia de la participación ciudadana</span><br><a href="https://www.youtube.com" target="_blank">youtube.com</a></div></div>
+        <div class="rec-item"><div class="rec-icon">🌐</div><div><strong>Sitio web</strong><span>INE – Cultura cívica, infografías y simuladores</span><br><a href="https://www.ine.mx" target="_blank">ine.mx/cultura-civica</a></div></div>
+        <div class="rec-item"><div class="rec-icon">🎲</div><div><strong>Actividad lúdica</strong><span>Simulacro electoral escolar completo</span><br><a href="https://www.ine.mx" target="_blank">ine.mx/votosimulado</a></div></div>
+      </div>
+      <div class="ejemplo-box">
+        <div class="elabel">Ejemplo de aplicación</div>
+        <p>El grupo debate la falta de áreas verdes en la escuela mediante una asamblea democrática: propuesta, deliberación, votación y aceptación de la decisión mayoritaria. Al final, redactan una petición formal a la dirección.</p>
+      </div>
+    </div>
+  </div>
+  <div class="subtema-card s3" id="card3">
+    <div class="subtema-header" onclick="toggle(3)">
+      <div class="subtema-num">3</div>
+      <div class="subtema-title-wrap"><div class="snum">Subtema 3</div><div class="stema">Valores Éticos y Desarrollo del Juicio Moral</div></div>
+      <span class="subtema-arrow">▾</span>
+    </div>
+    <div class="subtema-body">
+      <p>Los <strong>valores éticos</strong> son principios que orientan el comportamiento humano hacia el bien individual y colectivo. No son absolutos: están construidos histórica y socialmente (Conde, 2008). Su formación es continua.</p>
+      <p>El <strong>juicio moral</strong> según Kohlberg supone el tránsito de una moralidad <em>heterónoma</em> (orientada por la sanción) a una <em>autónoma</em> (basada en principios éticos universales). Se estimula mediante el análisis de dilemas morales.</p>
+      <div class="quote-box">"La formación cívica y ética es un proceso basado en el trabajo y la convivencia donde se reconoce la importancia de principios y valores que contribuyen a la convivencia democrática."<br><em>— SEBYN, 2008 (citado en Eduteka, 2023)</em></div>
+      <p>Valores clave: honestidad, responsabilidad, justicia, respeto a la diversidad, solidaridad y tolerancia — cada uno con dimensión individual y social.</p>
+      <div class="rec-title">Recursos complementarios</div>
+      <div class="rec-grid">
+        <div class="rec-item"><div class="rec-icon">🎬</div><div><strong>Video</strong><span>Dilemas éticos: ¿cómo tomamos decisiones? – TED-Ed</span><br><a href="https://www.youtube.com" target="_blank">youtube.com</a></div></div>
+        <div class="rec-item"><div class="rec-icon">📖</div><div><strong>Lectura</strong><span>Ética y Derechos Humanos en México – Rev. Misión Jurídica</span><br><a href="https://www.revistamisionjuridica.com/etica-y-derechos-humanos-en-mexico/" target="_blank">revistamisionjuridica.com</a></div></div>
+        <div class="rec-item"><div class="rec-icon">🎲</div><div><strong>Actividad lúdica</strong><span>"El barco de los valores" – dinámica grupal de negociación ética</span><br><span>Actividad presencial</span></div></div>
+      </div>
+      <div class="ejemplo-box">
+        <div class="elabel">Ejemplo de aplicación</div>
+        <p>Dilema: un compañero pide copiar en el examen. Se identifican los valores en conflicto (lealtad vs. honestidad), las consecuencias de cada decisión y los principios éticos que las sustentan — desarrollando el juicio moral autónomo.</p>
+      </div>
+    </div>
+  </div>
+  <div class="subtema-card s4" id="card4">
+    <div class="subtema-header" onclick="toggle(4)">
+      <div class="subtema-num">4</div>
+      <div class="subtema-title-wrap"><div class="snum">Subtema 4</div><div class="stema">Identidad, Diversidad e Inclusión Social</div></div>
+      <span class="subtema-arrow">▾</span>
+    </div>
+    <div class="subtema-body">
+      <p>La <strong>identidad</strong> se construye en el espacio público a través de la acción y el discurso ante los otros (Arendt, UIC 2025). La diversidad cultural, de género y étnica enriquece a las sociedades democráticas.</p>
+      <p>Reconocer la diversidad implica superar la discriminación y construir mecanismos de inclusión activos. El Ministerio de Educación de España (2023) señala que el diálogo, el respeto y el pensamiento crítico son centrales en la formación ética ciudadana.</p>
+      <div class="quote-box">"Reconoce que la diversidad tiene lugar en un espacio democrático de igualdad, dignidad y derechos de todas las personas, y rechaza toda forma de discriminación."<br><em>— Perfil de egreso NMS, SEP, 2022</em></div>
+      <p>El análisis crítico de redes sociales y medios —identificar sesgos, estereotipos y narrativas— es una competencia ciudadana fundamental en el siglo XXI.</p>
+      <div class="rec-title">Recursos complementarios</div>
+      <div class="rec-grid">
+        <div class="rec-item"><div class="rec-icon">🎬</div><div><strong>Video</strong><span>Identidad cultural y diversidad – Canal Encuentro</span><br><a href="https://www.youtube.com" target="_blank">youtube.com</a></div></div>
+        <div class="rec-item"><div class="rec-icon">🌐</div><div><strong>Sitio web</strong><span>CONAPRED – campañas y herramientas sobre inclusión</span><br><a href="https://www.conapred.org.mx" target="_blank">conapred.org.mx</a></div></div>
+        <div class="rec-item"><div class="rec-icon">🎲</div><div><strong>Actividad lúdica</strong><span>"La telaraña de la identidad" – red de identidades diversas</span><br><span>Actividad presencial</span></div></div>
+      </div>
+      <div class="ejemplo-box">
+        <div class="elabel">Ejemplo de aplicación</div>
+        <p>El grupo diseña una campaña contra el ciberbullying, analizando cómo los estereotipos sobre identidad alimentan el acoso digital. Incluye análisis de casos, mensajes inclusivos y propuesta de protocolos de denuncia escolar.</p>
+      </div>
+    </div>
+  </div>
+  <div class="subtema-card s5" id="card5">
+    <div class="subtema-header" onclick="toggle(5)">
+      <div class="subtema-num">5</div>
+      <div class="subtema-title-wrap"><div class="snum">Subtema 5</div><div class="stema">Cultura de Paz y Resolución No Violenta de Conflictos</div></div>
+      <span class="subtema-arrow">▾</span>
+    </div>
+    <div class="subtema-body">
+      <p>La <strong>cultura de paz</strong> es el conjunto de valores y comportamientos que rechazan la violencia y promueven la solución pacífica mediante el diálogo, la negociación y la cooperación (UNESCO).</p>
+      <p>Faro Democrático (INE, 2024) señala que entre los desafíos para los DDHH en México destacan la violencia y la erosión del compromiso democrático, haciendo urgente cultivar competencias de resolución pacífica desde la educación.</p>
+      <div class="quote-box">"El conflicto no se evade ni se reprime, sino que se atiende a las razones antes de que escale a un conflicto abierto."<br><em>— Scielo México, 2014</em></div>
+      <p>Las estrategias incluyen: negociación directa, mediación, conciliación y arbitraje. Los programas de mediación entre pares en escuelas han demostrado reducir significativamente los episodios de violencia.</p>
+      <div class="rec-title">Recursos complementarios</div>
+      <div class="rec-grid">
+        <div class="rec-item"><div class="rec-icon">🎬</div><div><strong>Video</strong><span>¿Cómo resolver conflictos sin violencia? – ONU</span><br><a href="https://www.youtube.com" target="_blank">youtube.com</a></div></div>
+        <div class="rec-item"><div class="rec-icon">🌐</div><div><strong>Sitio web</strong><span>UNESCO – Educación para la Paz: guías y recursos</span><br><a href="https://es.unesco.org" target="_blank">es.unesco.org</a></div></div>
+        <div class="rec-item"><div class="rec-icon">🎲</div><div><strong>Actividad lúdica</strong><span>"El juego de la mediación" – role-playing con acuerdo de paz</span><br><span>Actividad presencial</span></div></div>
+      </div>
+      <div class="ejemplo-box">
+        <div class="elabel">Ejemplo de aplicación</div>
+        <p>Dos estudiantes disputan el uso de una cancha. Un par mediador interviene: escucha a ambos, identifica intereses comunes y facilita un acuerdo. Se practican la escucha activa, la empatía y la comunicación asertiva.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="alt-bg" id="just">
+  <div class="section">
+    <div class="section-title">Justificación Argumentada</div>
+    <div class="section-sub">¿Por qué estos cinco subtemas son esenciales para el aprendizaje significativo del Módulo 3?</div>
+    <div class="just-item"><div class="just-num">1</div><div class="just-content"><h4>Pertinencia ética y social</h4><p>Los subtemas abordan problemáticas reales que el estudiante enfrenta. Rawls (1971, citado en Eduteka, 2023) concibe la formación cívica como experiencias que brindan herramientas para enfrentar los retos de una sociedad dinámica y compleja. Los cinco temas conectan el conocimiento teórico con la experiencia vivida.</p></div></div>
+    <div class="just-item"><div class="just-num">2</div><div class="just-content"><h4>Articulación curricular coherente y progresiva</h4><p>Los subtemas se articulan entre sí: los derechos humanos son el fundamento; la democracia requiere reconocer la dignidad; los valores éticos orientan esa participación; la identidad y diversidad amplían el reconocimiento del otro; y la cultura de paz es el horizonte normativo al que todo apunta.</p></div></div>
+    <div class="just-item"><div class="just-num">3</div><div class="just-content"><h4>Transferibilidad al actuar ciudadano</h4><p>El aprendizaje significativo ocurre cuando el estudiante transfiere lo aprendido a nuevos contextos y actúa desde ello. García (2004, citado en Eduteka, 2023) señala que la formación cívica busca que los estudiantes participen activamente en acciones que garanticen formas de vida más justas, democráticas, interculturales y solidarias.</p></div></div>
+  </div>
+</div>
+<div class="section" id="conc">
+  <div class="section-title">Conclusiones y Reflexión</div>
+  <div class="section-sub">Síntesis del aprendizaje y su impacto en el actuar ético y ciudadano.</div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('conclusiones',this)">Conclusiones</button>
+    <button class="tab-btn" onclick="showTab('reflexion',this)">Reflexión personal</button>
+  </div>
+  <div class="tab-panel active" id="conclusiones">
+    <div class="conclusion-grid">
+      <div class="conc-card"><div class="ci">⚖️</div><h4>Los derechos humanos como base</h4><p>La comprensión de los DDHH proporciona el marco normativo desde el cual evaluar cualquier situación social, política o laboral. Sin este fundamento, la ciudadanía no puede ser plena ni crítica.</p></div>
+      <div class="conc-card"><div class="ci">🗳️</div><h4>La democracia se practica, no solo se estudia</h4><p>El Módulo 3 deja claro que la democracia es una forma de vida que requiere hábitos activos: deliberar, votar, exigir, proponer y respetar. La participación es la clave.</p></div>
+      <div class="conc-card"><div class="ci">🧭</div><h4>Los valores guían decisiones difíciles</h4><p>El desarrollo del juicio moral autónomo permite tomar decisiones éticas fundamentadas incluso cuando los valores entran en conflicto, sin depender solo de la norma externa.</p></div>
+      <div class="conc-card"><div class="ci">🌍</div><h4>La diversidad nos enriquece</h4><p>Reconocer y valorar identidades diversas reduce prejuicios y construye empatía — condición indispensable de la convivencia democrática.</p></div>
+      <div class="conc-card"><div class="ci">🕊️</div><h4>La paz es una construcción cotidiana</h4><p>La cultura de paz no es ausencia de conflicto sino la capacidad de gestionarlo de manera justa y dialogada. Esta habilidad trasciende la escuela y acompaña al ciudadano toda la vida.</p></div>
+    </div>
+  </div>
+  <div class="tab-panel" id="reflexion">
+    <div class="reflexion-text">
+      <p>Cursar esta asignatura representa mucho más que acumular conocimientos teóricos sobre ética y ciudadanía. Ha sido un proceso de revisión profunda de mi propia manera de relacionarme con el mundo, con los demás y conmigo mismo/a. Comprender que los derechos humanos son el mínimo ético que toda sociedad debe garantizar me obliga a asumir una postura activa: ya no puedo ser indiferente ante las injusticias que ocurren en mi entorno.</p>
+      <p>En el ámbito <strong>laboral</strong>, esta formación tiene un impacto directo en la manera en que me conduciré como profesional. El desarrollo del juicio moral autónomo me permite tomar decisiones éticas incluso bajo presión, rechazar la corrupción y la deshonestidad, y promover ambientes de trabajo basados en el respeto y la equidad. La cultura de paz me dota de herramientas concretas para gestionar conflictos de manera constructiva.</p>
+      <p>En el ámbito <strong>personal</strong>, la comprensión de la diversidad y la identidad me ayuda a ser una persona más empática y abierta, capaz de construir relaciones humanas más ricas y significativas. Reconozco que mi identidad está en permanente construcción y que cada interacción con los demás me moldea y enriquece.</p>
+      <div class="ref-highlight">En suma, esta asignatura no me enseña solo a ser un mejor ciudadano en las urnas — me enseña a ser una mejor persona en cada acto cotidiano: en cómo trato a los demás, cómo asumo mis responsabilidades y cómo contribuyo a construir la sociedad que quiero habitar.</div>
+    </div>
+  </div>
+</div>
+<div class="alt-bg" id="refs">
+  <div class="section">
+    <div class="section-title">Referencias (APA 7.ª ed.)</div>
+    <div class="section-sub">Fuentes académicas y oficiales consultadas para el desarrollo del blog.</div>
+    <div class="refs">
+      <div class="ref-item">Arendt, H. (1958). <em>The human condition</em>. University of Chicago Press. [Analizado en UIC México, 2025. https://www.uic.mx/ciudadania-derechos-humanos/]</div>
+      <div class="ref-item">Bachillerato de Bellas Artes – UNLP. (2025). <em>Formación ética y ciudadana</em>. https://www.bba.unlp.edu.ar/programas/2025/es-3ro/ciencias-sociales/11320/</div>
+      <div class="ref-item">Comisión Nacional de los Derechos Humanos. (2025). <em>Portal oficial CNDH</em>. https://www.cndh.org.mx</div>
+      <div class="ref-item">Conde, S. L. (2008). <em>Formación ciudadana en México</em> (Cuadernos de Divulgación Democrática, núm. 32). INE. https://www.ine.mx/wp-content/uploads/2021/02/CDCD-32.pdf</div>
+      <div class="ref-item">Delgado Soto, M. G. (2023). <em>Formación Cívica y Ética 3.° de secundaria</em>. Eduteka – ICESI. https://eduteka.icesi.edu.co/proyectos.php/2/68394</div>
+      <div class="ref-item">Faro Democrático – INE. (2024). <em>Los desafíos para el ejercicio de los derechos humanos</em>. https://farodemocratico.ine.mx/los-desafios-para-el-ejercicio-de-los-derechos-humanos/</div>
+      <div class="ref-item">Ministerio de Educación, FP y Deportes de España. (2023). <em>Educación en valores cívicos y éticos</em>. https://educagob.educacionfpydeportes.gob.es</div>
+      <div class="ref-item">Organización de las Naciones Unidas. (1948). <em>Declaración Universal de los Derechos Humanos</em>. https://www.un.org/es/about-us/universal-declaration-of-human-rights</div>
+      <div class="ref-item">Revista Misión Jurídica. (2023). <em>Ética y derechos humanos en México</em>. https://www.revistamisionjuridica.com/etica-y-derechos-humanos-en-mexico/</div>
+      <div class="ref-item">Scielo México. (2014). <em>Democracia en la escuela: comencemos con el derecho a la palabra</em>. https://www.scielo.org.mx/scielo.php?script=sci_arttext&pid=S1665-13242014000100004</div>
+    </div>
+  </div>
+</div>
+<footer>
+  <strong>Ciudadanía, Ética y Valores en el Siglo XXI</strong> · Blog Académico – Evidencia 3, Parte 2<br>
+  Módulo 3 · Formación Ciudadana y Ética · 2026
+</footer>
+<script>
+function toggle(n){const c=document.getElementById('card'+n);c.classList.toggle('open')}
+function showTab(id,btn){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const pct=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;
+  document.getElementById('prog').style.width=pct+'%';
+});
+</script>
+</body>
+</html>
